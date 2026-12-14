@@ -42,6 +42,38 @@ textarea{min-height:120px;resize:vertical;font-size:13px;font-family:ui-monospac
 .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:16px 0 4px;color:var(--mut)}.check input{margin-top:4px;accent-color:var(--a1)}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:var(--grad);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:400;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* mobile layout hardening */
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{overflow-x:hidden;width:100%}
+.fields>*,.g4>*,.field,.herofoot>*,.lifthead>*{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;height:46px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.5}
+select{max-width:100%;text-overflow:ellipsis}
+.field select{height:46px}
+.hero h2{font-size:clamp(32px,10vw,42px)}
+.herofoot{flex-wrap:wrap;row-gap:16px}
+.stats{gap:22px;flex-wrap:wrap}
+.sectionhead{flex-wrap:wrap;gap:4px 12px}
+.lifthead{gap:12px}.liftname,.rx{overflow-wrap:anywhere}
+.progressrow label,.pr,.historyitem strong{gap:4px 12px;flex-wrap:wrap}
+.historyitem p{overflow-wrap:anywhere}
+.timer{font-size:clamp(48px,17vw,64px)}
+.platevisual{overflow:hidden;padding:0 4px}.plate{flex-shrink:1;min-width:3px}
+.bottomnav button{flex:1;padding:6px 4px}
+.row>button{flex:1 1 auto}
+@media(max-width:440px){
+ body{padding-left:16px;padding-right:16px}
+ .bottomnav{margin-left:-16px;margin-right:-16px}
+ .timercontrols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .timercontrols .primary{grid-column:1/-1;order:-1}
+ .timercontrols button{width:100%}
+ .fields,.g4{gap:10px}
+ .field input,.field select{padding:11px 10px;font-size:16px}
+ .status{min-width:56px}
+}
+@media(max-width:340px){.fields,.g4{grid-template-columns:1fr}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></symbol>
